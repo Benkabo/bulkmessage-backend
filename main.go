@@ -37,9 +37,8 @@ type KilakonaResponse struct {
 }
 
 func main() {
-	err := godotenv.Load()
-	if err != nil {
-		log.Fatal("Error loading .env file")
+	if err := godotenv.Load(); err != nil {
+		log.Println("No .env file found! Using enviroment variables")
 	}
 
 	r := gin.Default()
@@ -63,7 +62,7 @@ func main() {
 
 	fmt.Printf("Server running on port %s\n", port)
 
-	err = r.Run(":" + port)
+	err := r.Run(":" + port)
 
 	if err != nil {
 		fmt.Printf("Failed to run server on port %s", port)
